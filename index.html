@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,10 +54,10 @@
             <div class="flex items-center gap-2 bg-slate-900/90 border border-amber-500/30 rounded-xl px-3 py-1.5">
                 <div class="text-right">
                     <span class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold block">Current 24K Gold Rate</span>
-                    <span class="text-sm font-bold text-white" id="displayGoldRate">₹7,850 / gm</span>
+                    <span class="text-sm font-bold text-white" id="displayGoldRate">₹7,950 / gm</span>
                 </div>
-                <button onclick="openRateModal()" class="p-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 rounded-lg transition-colors" title="Update Current Gold Rate">
-                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                <button type="button" onclick="openRateModal()" class="p-2 bg-amber-500/15 hover:bg-amber-500/30 text-amber-400 rounded-lg transition-colors text-xs font-bold" title="Update Current Gold Rate">
+                    Edit
                 </button>
             </div>
         </div>
@@ -69,22 +69,22 @@
         <!-- Action Toolbar (Main Functioning Buttons) -->
         <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800/50 p-3 rounded-2xl border border-slate-700/60">
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openDepositModal('Me')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/20 active:scale-95">
+                <button type="button" onclick="openDepositModal('Me')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/20 active:scale-95">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    <span>Add My Deposit</span>
+                    <span>+ Add My Deposit</span>
                 </button>
-                <button onclick="openDepositModal('Mummy')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                <button type="button" onclick="openDepositModal('Mummy')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
                     <i data-lucide="heart-handshake" class="w-4 h-4"></i>
-                    <span>Add Mummy's Deposit</span>
+                    <span>+ Add Mummy's Deposit</span>
                 </button>
             </div>
 
             <div class="flex items-center gap-2">
-                <button onclick="exportCSV()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors" title="Download Excel/CSV Report">
+                <button type="button" onclick="exportCSV()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors" title="Download Excel/CSV Report">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>Export Report</span>
                 </button>
-                <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-medium transition-colors" title="Reset Demo Data">
+                <button type="button" onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-medium transition-colors" title="Reset Demo Data">
                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                     <span>Reset</span>
                 </button>
@@ -220,9 +220,9 @@
 
                 <!-- Filter Tabs -->
                 <div class="inline-flex p-1 bg-slate-900 rounded-xl border border-slate-800 self-start">
-                    <button onclick="setFilter('ALL')" id="tab-ALL" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-white transition-all">All Entries</button>
-                    <button onclick="setFilter('Me')" id="tab-Me" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">My Entries</button>
-                    <button onclick="setFilter('Mummy')" id="tab-Mummy" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Mummy's Entries</button>
+                    <button type="button" onclick="setFilter('ALL')" id="tab-ALL" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-white transition-all">All Entries</button>
+                    <button type="button" onclick="setFilter('Me')" id="tab-Me" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">My Entries</button>
+                    <button type="button" onclick="setFilter('Mummy')" id="tab-Mummy" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Mummy's Entries</button>
                 </div>
             </div>
 
@@ -260,8 +260,8 @@
         <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-white" id="modalTitle">Add New Gold Deposit</h3>
-                <button onclick="closeModal('depositModal')" class="text-slate-400 hover:text-white p-1">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button type="button" onclick="closeModal('depositModal')" class="text-slate-400 hover:text-white p-1 font-bold text-lg">
+                    ✕
                 </button>
             </div>
 
@@ -301,7 +301,7 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-400 mb-1">Gold Rate on that day (₹ / gram)</label>
                     <input type="number" id="inputBuyRate" required min="100" step="any" oninput="calculatePreviewGold()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500">
-                    <p class="text-[11px] text-slate-400 mt-1">Jar app mein jis rate par gold buy hua wo daalein (3% GST ke baad net gold weight calculate hoga)</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Jar app mein jis rate par gold buy hua wo daalein</p>
                 </div>
 
                 <!-- Optional Note -->
@@ -317,4 +317,408 @@
                 </div>
 
                 <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('depositModal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition-colors">Can
+                    <button type="button" onclick="closeModal('depositModal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient text-slate-950 text-sm font-bold shadow-lg shadow-amber-500/20 hover:opacity-95 transition-opacity">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Update Live Gold Rate -->
+    <div id="rateModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-white">Update Live Gold Rate</h3>
+                <button type="button" onclick="closeModal('rateModal')" class="text-slate-400 hover:text-white p-1 font-bold text-lg">
+                    ✕
+                </button>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Jar App mein abhi jo 24K Gold ka Sell/Live rate dikh raha hai wo enter karein. Isse aapka aur mummy ka current profit automatically update ho jayega.</p>
+            <form onsubmit="handleRateUpdate(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Current 24K Gold Rate (₹ per gram)</label>
+                    <input type="number" id="newGoldRateInput" required min="100" step="any" class="w-full bg-slate-800 border border-amber-500/50 rounded-xl px-4 py-3 text-white text-lg font-bold focus:outline-none focus:border-amber-400">
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('rateModal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient text-slate-950 text-sm font-bold">Update Rate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Custom Confirmation / Alert Box -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-3 font-bold text-xl">
+                !
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1" id="confirmTitle">Are you sure?</h3>
+            <p class="text-xs text-slate-400 mb-5" id="confirmMessage">This action cannot be undone.</p>
+            <div class="flex gap-3">
+                <button type="button" onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancel</button>
+                <button type="button" id="confirmActionBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 border border-amber-500/40 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+        <span class="text-emerald-400 font-bold">✓</span>
+        <span id="toastMsg">Saved successfully!</span>
+    </div>
+
+    <script>
+        function safeCreateIcons() {
+            try {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            } catch (e) {
+                console.warn('Icons offline mode');
+            }
+        }
+        safeCreateIcons();
+
+        // --- STATE MANAGEMENT ---
+        const STORAGE_KEY = 'goldvault_family_data_v1';
+
+        const defaultData = {
+            currentGoldRate: 7950,
+            transactions: [
+                {
+                    id: 'tx_1',
+                    owner: 'Me',
+                    amount: 15000,
+                    buyRate: 6350,
+                    date: '2025-12-05',
+                    note: '1 Year Ago Initial Jar Saving'
+                },
+                {
+                    id: 'tx_2',
+                    owner: 'Me',
+                    amount: 10000,
+                    buyRate: 6900,
+                    date: '2026-05-15',
+                    note: 'Mid-year Bonus Gold Buy'
+                },
+                {
+                    id: 'tx_3',
+                    owner: 'Mummy',
+                    amount: 25000,
+                    buyRate: 7800,
+                    date: '2026-12-01',
+                    note: 'Mummy Bank Savings Transfer'
+                }
+            ]
+        };
+
+        let appState = loadData();
+        let currentFilter = 'ALL';
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) return JSON.parse(saved);
+            } catch (e) {
+                console.error("Storage load error:", e);
+            }
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Storage save error:", e);
+            }
+        }
+
+        // --- FORMATTING HELPERS ---
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function formatGrams(gm) {
+            return gm.toFixed(4) + ' gm';
+        }
+
+        // --- CORE CALCULATION ENGINE ---
+        function calculateMetrics() {
+            const rate = appState.currentGoldRate;
+
+            let myInvested = 0, myGrams = 0;
+            let mummyInvested = 0, mummyGrams = 0;
+
+            appState.transactions.forEach(tx => {
+                const grams = tx.amount / tx.buyRate;
+                if (tx.owner === 'Me') {
+                    myInvested += tx.amount;
+                    myGrams += grams;
+                } else {
+                    mummyInvested += tx.amount;
+                    mummyGrams += grams;
+                }
+            });
+
+            const myCurrent = myGrams * rate;
+            const myProfit = myCurrent - myInvested;
+            const myPct = myInvested > 0 ? ((myProfit / myInvested) * 100) : 0;
+
+            const mummyCurrent = mummyGrams * rate;
+            const mummyProfit = mummyCurrent - mummyInvested;
+            const mummyPct = mummyInvested > 0 ? ((mummyProfit / mummyInvested) * 100) : 0;
+
+            const totalInvested = myInvested + mummyInvested;
+            const totalGrams = myGrams + mummyGrams;
+            const totalCurrent = myCurrent + mummyCurrent;
+            const totalProfit = totalCurrent - totalInvested;
+            const totalPct = totalInvested > 0 ? ((totalProfit / totalInvested) * 100) : 0;
+
+            const myShare = totalGrams > 0 ? (myGrams / totalGrams) * 100 : 50;
+            const mummyShare = totalGrams > 0 ? (mummyGrams / totalGrams) * 100 : 50;
+
+            return {
+                my: { invested: myInvested, grams: myGrams, current: myCurrent, profit: myProfit, pct: myPct, share: myShare },
+                mummy: { invested: mummyInvested, grams: mummyGrams, current: mummyCurrent, profit: mummyProfit, pct: mummyPct, share: mummyShare },
+                total: { invested: totalInvested, grams: totalGrams, current: totalCurrent, profit: totalProfit, pct: totalPct }
+            };
+        }
+
+        // --- UI RENDERING ---
+        function renderApp() {
+            const stats = calculateMetrics();
+
+            document.getElementById('displayGoldRate').textContent = `₹${appState.currentGoldRate.toLocaleString('en-IN')} / gm`;
+
+            document.getElementById('totalCurrentValue').textContent = formatINR(stats.total.current);
+            document.getElementById('totalInvested').textContent = formatINR(stats.total.invested);
+            document.getElementById('totalGoldGrams').textContent = formatGrams(stats.total.grams);
+            
+            const totalBadge = document.getElementById('totalReturnBadge');
+            totalBadge.textContent = `${stats.total.pct >= 0 ? '+' : ''}${stats.total.pct.toFixed(2)}%`;
+            totalBadge.className = `text-sm font-semibold px-2.5 py-0.5 rounded-lg ${stats.total.pct >= 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}`;
+
+            document.getElementById('mySharePct').textContent = `${stats.my.share.toFixed(1)}%`;
+            document.getElementById('mummySharePct').textContent = `${stats.mummy.share.toFixed(1)}%`;
+            document.getElementById('myShareBar').style.width = `${stats.my.share}%`;
+            document.getElementById('mummyShareBar').style.width = `${stats.mummy.share}%`;
+
+            document.getElementById('myGoldGrams').textContent = formatGrams(stats.my.grams);
+            document.getElementById('myInvested').textContent = formatINR(stats.my.invested);
+            document.getElementById('myCurrentValue').textContent = formatINR(stats.my.current);
+            document.getElementById('myProfit').textContent = `${stats.my.profit >= 0 ? '+' : ''}${formatINR(stats.my.profit)}`;
+            document.getElementById('myProfit').className = `text-sm font-bold ${stats.my.profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('myReturnPct').textContent = `${stats.my.pct >= 0 ? '+' : ''}${stats.my.pct.toFixed(2)}%`;
+
+            document.getElementById('mummyGoldGrams').textContent = formatGrams(stats.mummy.grams);
+            document.getElementById('mummyInvested').textContent = formatINR(stats.mummy.invested);
+            document.getElementById('mummyCurrentValue').textContent = formatINR(stats.mummy.current);
+            document.getElementById('mummyProfit').textContent = `${stats.mummy.profit >= 0 ? '+' : ''}${formatINR(stats.mummy.profit)}`;
+            document.getElementById('mummyProfit').className = `text-sm font-bold ${stats.mummy.profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('mummyReturnPct').textContent = `${stats.mummy.pct >= 0 ? '+' : ''}${stats.mummy.pct.toFixed(2)}%`;
+
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('ledgerTableBody');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            const filtered = appState.transactions
+                .filter(tx => currentFilter === 'ALL' || tx.owner === currentFilter)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(tx => {
+                const grams = tx.amount / tx.buyRate;
+                const currentVal = grams * appState.currentGoldRate;
+                const profit = currentVal - tx.amount;
+                const profitPct = ((profit / tx.amount) * 100).toFixed(2);
+                const isMe = tx.owner === 'Me';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-800/40 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-3">
+                        <div class="font-medium text-white">${tx.date}</div>
+                        <div class="text-xs text-slate-400">${tx.note || 'Gold Deposit'}</div>
+                    </td>
+                    <td class="py-3.5 px-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${isMe ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-emerald-400'}">
+                            <span class="w-1.5 h-1.5 rounded-full ${isMe ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
+                            ${isMe ? 'Me' : 'Mummy'}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-3 font-semibold text-slate-200">${formatINR(tx.amount)}</td>
+                    <td class="py-3.5 px-3 text-slate-400 text-xs">₹${tx.buyRate.toLocaleString('en-IN')}/gm</td>
+                    <td class="py-3.5 px-3 font-mono text-xs text-amber-300">${grams.toFixed(4)} gm</td>
+                    <td class="py-3.5 px-3">
+                        <div class="font-bold text-white">${formatINR(currentVal)}</div>
+                        <div class="text-[11px] font-medium ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                            ${profit >= 0 ? '+' : ''}${formatINR(profit)} (${profitPct}%)
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-3 text-right">
+                        <button type="button" onclick="confirmDelete('${tx.id}')" class="px-2.5 py-1 text-xs font-semibold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 rounded-lg transition-colors" title="Delete Entry">
+                            Delete
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            safeCreateIcons();
+        }
+
+        // --- INTERACTIVE CONTROLS & MODALS ---
+        function setFilter(filter) {
+            currentFilter = filter;
+            ['ALL', 'Me', 'Mummy'].forEach(tab => {
+                const el = document.getElementById(`tab-${tab}`);
+                if (tab === filter) {
+                    el.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-white transition-all shadow';
+                } else {
+                    el.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+                }
+            });
+            renderTable();
+        }
+
+        function openDepositModal(defaultOwner) {
+            const modal = document.getElementById('depositModal');
+            document.getElementById('depositForm').reset();
+            
+            const radios = document.getElementsByName('owner');
+            radios.forEach(r => { if (r.value === defaultOwner) r.checked = true; });
+
+            document.getElementById('inputDate').valueAsDate = new Date();
+            document.getElementById('inputBuyRate').value = appState.currentGoldRate;
+            document.getElementById('previewGoldGrams').textContent = '0.0000 gm';
+
+            modal.classList.remove('hidden');
+        }
+
+        function calculatePreviewGold() {
+            const amt = parseFloat(document.getElementById('inputAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('inputBuyRate').value) || 0;
+            const grams = (amt > 0 && rate > 0) ? (amt / rate) : 0;
+            document.getElementById('previewGoldGrams').textContent = `${grams.toFixed(4)} gm`;
+        }
+
+        function handleDepositSubmit(e) {
+            e.preventDefault();
+            const owner = document.querySelector('input[name="owner"]:checked').value;
+            const amount = parseFloat(document.getElementById('inputAmount').value);
+            const date = document.getElementById('inputDate').value;
+            const buyRate = parseFloat(document.getElementById('inputBuyRate').value);
+            const note = document.getElementById('inputNote').value.trim();
+
+            if (amount <= 0 || buyRate <= 0) return;
+
+            appState.transactions.push({
+                id: 'tx_' + Date.now(),
+                owner,
+                amount,
+                buyRate,
+                date,
+                note: note || (owner === 'Me' ? 'My Jar Deposit' : "Mummy's Jar Deposit")
+            });
+
+            saveData();
+            renderApp();
+            closeModal('depositModal');
+            showToast(`${owner === 'Me' ? 'Aapka' : 'Mummy ka'} ₹${amount.toLocaleString('en-IN')} deposit add ho gaya!`);
+        }
+
+        function openRateModal() {
+            document.getElementById('newGoldRateInput').value = appState.currentGoldRate;
+            document.getElementById('rateModal').classList.remove('hidden');
+        }
+
+        function handleRateUpdate(e) {
+            e.preventDefault();
+            const newRate = parseFloat(document.getElementById('newGoldRateInput').value);
+            if (newRate > 0) {
+                appState.currentGoldRate = newRate;
+                saveData();
+                renderApp();
+                closeModal('rateModal');
+                showToast(`Live Gold Rate ₹${newRate.toLocaleString('en-IN')}/gm update ho gaya!`);
+            }
+        }
+
+        function confirmDelete(id) {
+            document.getElementById('confirmTitle').textContent = 'Delete this Entry?';
+            document.getElementById('confirmMessage').textContent = 'Kya aap sach mein is deposit entry ko hatana chahte hain?';
+            const btn = document.getElementById('confirmActionBtn');
+            btn.onclick = () => {
+                appState.transactions = appState.transactions.filter(tx => tx.id !== id);
+                saveData();
+                renderApp();
+                closeModal('confirmModal');
+                showToast('Entry delete kar di gayi hai.');
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function openResetModal() {
+            document.getElementById('confirmTitle').textContent = 'Clear All Data?';
+            document.getElementById('confirmMessage').textContent = 'Isse saari sample entries clear ho jayengi aur aap apna fresh hisab shuru kar payenge.';
+            const btn = document.getElementById('confirmActionBtn');
+            btn.onclick = () => {
+                appState.transactions = [];
+                saveData();
+                renderApp();
+                closeModal('confirmModal');
+                showToast('Saara data clear ho gaya. Ab apni real entries add karein!');
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function exportCSV() {
+            if (appState.transactions.length === 0) {
+                showToast('Export karne ke liye koi data nahi hai.');
+                return;
+            }
+            let csv = 'Date,Account Owner,Deposited Amount (INR),Buy Gold Rate (INR/gm),Gold Acquired (gm),Current Gold Rate,Current Value (INR),Net Profit (INR),Note\n';
+            appState.transactions.forEach(tx => {
+                const grams = tx.amount / tx.buyRate;
+                const currVal = grams * appState.currentGoldRate;
+                const profit = currVal - tx.amount;
+                csv += `${tx.date},${tx.owner},${tx.amount},${tx.buyRate},${grams.toFixed(4)},${appState.currentGoldRate},${currVal.toFixed(2)},${profit.toFixed(2)},"${tx.note}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', `Jar_Gold_Account_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Excel/CSV report download ho gayi!');
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>
